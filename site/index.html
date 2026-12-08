@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phyla · City Gardens · Detroit</title>
+  <meta name="description" content="Phyla is a seasonal design-build studio for city gardens, rooted in Detroit. Get in touch to plan your garden.">
+  <meta name="theme-color" content="#8c623d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Phyla · City Gardens">
+  <meta property="og:description" content="A seasonal design-build studio rooted in Detroit.">
+  <!-- When the site has a domain, change this to an absolute URL: https://<domain>/images/og-image.png -->
+  <meta property="og:image" content="images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Phyla leaf icon on a soil-brown background">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/albert-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hubballi-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    @font-face {
+      font-family: "Albert Sans";
+      src: url("fonts/albert-sans-400.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Albert Sans";
+      src: url("fonts/albert-sans-500.woff2") format("woff2");
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Hubballi";
+      src: url("fonts/hubballi-400.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    html { background: #8c623d; }
+    body { margin: 0; }
+
+    main {
+      box-sizing: border-box;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      text-align: center;
+    }
+
+    .lockup {
+      margin: 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      font: inherit;
+    }
+    .lockup img {
+      display: block;
+      width: min(280px, 100%);
+      height: auto;
+    }
+    .lockup span {
+      font-family: "Albert Sans", sans-serif;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      /* letter-spacing adds space after the last letter; balance it so the text stays centered */
+      padding-left: 0.14em;
+      color: #ead2bb;
+    }
+
+    .tagline {
+      margin: 0;
+      font-family: "Hubballi", sans-serif;
+      font-size: 19px;
+      letter-spacing: 0.02em;
+      color: #f2f1e9;
+    }
+
+    .contact {
+      font-family: "Albert Sans", sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 2px;
+      background: #ead2bb;
+      color: #8c623d;
+      transition: background-color 0.15s ease;
+    }
+    .contact:hover { background: #f2f1e9; }
+    .contact:focus-visible {
+      outline: 2px solid #f2f1e9;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="lockup">
+      <img src="images/phyla-icon.svg" alt="Phyla" width="280" height="459">
+      <span>CITY GARDENS</span>
+    </h1>
+    <p class="tagline">A seasonal design-build studio rooted in Detroit</p>
+    <!-- Paste the real Google Form link into href below. -->
+    <a class="contact" href="https://forms.gle/REPLACE-ME">Contact us</a>
+  </main>
+</body>
+</html>
