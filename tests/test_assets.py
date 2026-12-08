@@ -62,3 +62,10 @@ def test_og_image_is_1200x630_png():
     assert img.format == "PNG"
     assert img.size == (1200, 630)
     assert img.convert("RGB").getpixel((5, 5)) == (0x8C, 0x62, 0x3D)
+
+
+def test_font_licenses_ship_with_fonts():
+    for name in ("OFL-AlbertSans.txt", "OFL-Hubballi.txt"):
+        text = (SITE / "fonts" / name).read_text(encoding="utf-8")
+        assert "SIL Open Font License" in text, name
+        assert "Copyright" in text, name

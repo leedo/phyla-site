@@ -36,6 +36,18 @@ FONTS = {
 }
 
 
+# The SIL Open Font License requires the license to travel with the fonts.
+LICENSES = {
+    "OFL-AlbertSans.txt": "Albert_Sans.zip",
+    "OFL-Hubballi.txt": "Hubballi.zip",
+}
+
+
+def copy_license(out_name: str, zip_name: str) -> None:
+    with zipfile.ZipFile(KIT / zip_name) as zf:
+        (FONTS_OUT / out_name).write_bytes(zf.read("OFL.txt"))
+
+
 def build_font(out_name: str, zip_name: str, member: str) -> None:
     with zipfile.ZipFile(KIT / zip_name) as zf:
         font = TTFont(io.BytesIO(zf.read(member)))
@@ -96,6 +108,8 @@ def main() -> None:
     IMAGES_OUT.mkdir(parents=True, exist_ok=True)
     for out_name, (zip_name, member) in FONTS.items():
         build_font(out_name, zip_name, member)
+    for out_name, zip_name in LICENSES.items():
+        copy_license(out_name, zip_name)
     build_icon_svg()
     build_favicon_svg()
     build_png("apple-touch-icon.png", (180, 180), 150)
