@@ -19,7 +19,7 @@ def test_sitemap_lists_home_page():
     root = ET.parse(SITE / "sitemap.xml").getroot()
     assert root.tag == f"{SM_NS}urlset"
     locs = [e.text for e in root.iter(f"{SM_NS}loc")]
-    assert locs == [URL]
+    assert locs == [URL, URL + "contact.html"]
 
 
 def structured_data():

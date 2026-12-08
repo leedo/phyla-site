@@ -51,125 +51,7 @@
   }
   </script>
 
-  <style>
-    /* Albert Sans and Hubballi: SIL Open Font License, see fonts/OFL-*.txt.
-       Prairie Sans: the PHYLA lettering, by the brand designer. */
-    @font-face {
-      font-family: "Prairie Sans";
-      src: url("fonts/prairie-sans-400.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Albert Sans";
-      src: url("fonts/albert-sans-400.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Albert Sans";
-      src: url("fonts/albert-sans-500.woff2") format("woff2");
-      font-weight: 500;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Hubballi";
-      src: url("fonts/hubballi-400.woff2") format("woff2");
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    html { background: #8c623d; }
-    body { margin: 0; }
-
-    main {
-      box-sizing: border-box;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 30px;
-      text-align: center;
-    }
-
-    /* The lockup reproduces the brand's lettered icon (PHYLA_FILL_ICON) with the name
-       as real text. Sizes are in cqw (percent of the lockup's width) and come from the
-       icon's own measurements: 1 icon unit = 100/118.6 cqw. */
-    .lockup {
-      container-type: inline-size;
-      width: min(280px, 100%);
-      margin: 0 0 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font: inherit;
-    }
-    .lockup .name {
-      position: relative;   /* keeps the letters above the frame, so they stay selectable */
-      z-index: 1;
-      margin-top: 10.51cqw;
-      font-family: "Prairie Sans", sans-serif;
-      font-weight: 400;
-      font-size: 15.18cqw;
-      line-height: 1;
-      text-transform: uppercase;  /* written "Phyla" so it copies in mixed case */
-      color: #ead2bb;
-      transform: translateX(-0.51cqw);
-    }
-    /* A CSS background, so the decorative frame can't be dragged, saved, or clicked. */
-    .lockup .frame {
-      display: block;
-      width: 100%;
-      aspect-ratio: 118.6 / 173.3;
-      background: url("images/leaf-frame.svg") center / contain no-repeat;
-      pointer-events: none;  /* it overlaps PHYLA and City Gardens; let selection reach them */
-      /* The bottom margin pulls City Gardens up over the blank space below the frame in the SVG
-         (17.8 units = 15.01cqw), leaving the same visible gap as between PHYLA and the frame
-         (7.43 units = 6.26cqw). 5.3px is the space above the capitals in a 22px Albert Sans line. */
-      margin: -9.93cqw 0 calc(-8.75cqw - 5.3px);
-      transform: translateX(0.91cqw);
-    }
-    .lockup .sub {
-      font-family: "Albert Sans", sans-serif;
-      font-weight: 400;
-      font-size: 22px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      /* letter-spacing adds space after the last letter; balance it so the text stays centered */
-      padding-left: 0.14em;
-      color: #ead2bb;
-    }
-
-    .tagline {
-      margin: 0;
-      font-family: "Hubballi", sans-serif;
-      font-size: 19px;
-      letter-spacing: 0.02em;
-      color: #f2f1e9;
-    }
-
-    .contact {
-      font-family: "Albert Sans", sans-serif;
-      font-weight: 500;
-      font-size: 14px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 2px;
-      background: #ead2bb;
-      color: #8c623d;
-      transition: background-color 0.15s ease;
-    }
-    .contact:hover { background: #f2f1e9; }
-    .contact:focus-visible {
-      outline: 2px solid #f2f1e9;
-      outline-offset: 4px;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
@@ -179,8 +61,7 @@
       <span class="sub">City Gardens</span>
     </h1>
     <p class="tagline">A seasonal design-build studio rooted in Detroit</p>
-    <!-- Paste the real Google Form link into href below. -->
-    <a class="contact" href="https://forms.gle/REPLACE-ME">Contact us</a>
+    <a class="contact" href="contact.html">Contact us</a>
   </main>
 </body>
 </html>

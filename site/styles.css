@@ -1,0 +1,172 @@
+/* Albert Sans and Hubballi: SIL Open Font License, see fonts/OFL-*.txt.
+   Prairie Sans: the PHYLA lettering, by the brand designer. */
+@font-face {
+  font-family: "Prairie Sans";
+  src: url("fonts/prairie-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Albert Sans";
+  src: url("fonts/albert-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Albert Sans";
+  src: url("fonts/albert-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hubballi";
+  src: url("fonts/hubballi-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+html { background: #8c623d; }
+body { margin: 0; }
+
+main {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  text-align: center;
+}
+
+/* The lockup reproduces the brand's lettered icon (PHYLA_FILL_ICON) with the name
+   as real text. Sizes are in cqw (percent of the lockup's width) and come from the
+   icon's own measurements: 1 icon unit = 100/118.6 cqw. */
+.lockup {
+  --sub-size: 22px;  /* City Gardens size; the frame's bottom margin depends on it */
+  container-type: inline-size;
+  width: min(280px, 100%);
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: inherit;
+}
+.lockup .name {
+  position: relative;   /* keeps the letters above the frame, so they stay selectable */
+  z-index: 1;
+  margin-top: 10.51cqw;
+  font-family: "Prairie Sans", sans-serif;
+  font-weight: 400;
+  font-size: 15.18cqw;
+  line-height: 1;
+  text-transform: uppercase;  /* written "Phyla" so it copies in mixed case */
+  color: #ead2bb;
+  transform: translateX(-0.51cqw);
+}
+/* A CSS background, so the decorative frame can't be dragged, saved, or clicked. */
+.lockup .frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 118.6 / 173.3;
+  background: url("images/leaf-frame.svg") center / contain no-repeat;
+  pointer-events: none;  /* it overlaps PHYLA and City Gardens; let selection reach them */
+  /* The bottom margin pulls City Gardens up over the blank space below the frame in the SVG
+     (17.8 units = 15.01cqw), leaving the same visible gap as between PHYLA and the frame
+     (7.43 units = 6.26cqw). 0.241em is the space above the capitals in an Albert Sans line. */
+  margin: -9.93cqw 0 calc(-8.75cqw - 0.241 * var(--sub-size));
+  transform: translateX(0.91cqw);
+}
+.lockup .sub {
+  font-family: "Albert Sans", sans-serif;
+  font-weight: 400;
+  font-size: var(--sub-size);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  /* letter-spacing adds space after the last letter; balance it so the text stays centered */
+  padding-left: 0.14em;
+  color: #ead2bb;
+}
+
+.tagline {
+  margin: 0;
+  font-family: "Hubballi", sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  color: #f2f1e9;
+}
+
+.contact {
+  font-family: "Albert Sans", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 2px;
+  background: #ead2bb;
+  color: #8c623d;
+  transition: background-color 0.15s ease;
+}
+.contact:hover { background: #f2f1e9; }
+.contact:focus-visible {
+  outline: 2px solid #f2f1e9;
+  outline-offset: 4px;
+}
+
+/* ---- Contact page ---- */
+
+/* A smaller lockup that links home; everything inside scales with its width. */
+.lockup.small {
+  --sub-size: 7.86cqw;  /* 22px at 280px wide, scaled */
+  width: min(140px, 100%);
+  margin: 0;
+  text-decoration: none;
+}
+.lockup.small:focus-visible {
+  outline: 2px solid #f2f1e9;
+  outline-offset: 6px;
+}
+
+/* For headings that screen readers and search engines need but that shouldn't show. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Google Forms can't be restyled, so the form sits on a cream panel. */
+.form-panel {
+  box-sizing: border-box;
+  width: min(680px, 100%);
+  background: #f2f1e9;
+  border-radius: 2px;
+}
+.form-panel iframe {
+  display: block;
+  width: 100%;
+  height: 1900px;  /* Google doesn't resize embedded forms; tall enough for all questions */
+  border: 0;
+}
+@media (max-width: 600px) {
+  .form-panel iframe { height: 2400px; }  /* questions wrap onto more lines on phones */
+}
+
+.form-fallback {
+  margin: 0;
+  font-family: "Hubballi", sans-serif;
+  font-size: 15px;
+  color: #ead2bb;
+}
+.form-fallback a {
+  color: inherit;
+}

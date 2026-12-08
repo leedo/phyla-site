@@ -1,83 +1,21 @@
 import re
-from html.parser import HTMLParser
-from pathlib import Path
 
 import pytest
 
-PAGE = Path(__file__).parent.parent / "site" / "index.html"
-FORM_URL = "https://forms.gle/REPLACE-ME"
+from pagecheck import SITE, css_rule, load_page
+
+PAGE = SITE / "index.html"
 SITE_URL = "https://www.phyladetroit.com/"
-
-
-class Page(HTMLParser):
-    """Collects tags with attributes, visible text, title, and the <style> block."""
-
-    def __init__(self):
-        super().__init__()
-        self.tags = []  # (tag, attrs dict)
-        self.text = []
-        self.title = ""
-        self.css = ""
-        self.link_texts = []  # (href, text)
-        self._stack = []
-        self._link = None
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        self.tags.append((tag, attrs))
-        if tag not in ("meta", "link", "img", "br"):
-            self._stack.append(tag)
-        if tag == "a":
-            self._link = [attrs.get("href"), ""]
-
-    def handle_endtag(self, tag):
-        if self._stack and self._stack[-1] == tag:
-            self._stack.pop()
-        if tag == "a" and self._link:
-            self.link_texts.append((self._link[0], self._link[1].strip()))
-            self._link = None
-
-    def handle_data(self, data):
-        current = self._stack[-1] if self._stack else None
-        if current == "title":
-            self.title += data
-        elif current == "style":
-            self.css += data
-        elif current != "script":
-            self.text.append(data)
-            if self._link is not None:
-                self._link[1] += data
-
-    def find(self, tag, **want):
-        return [a for t, a in self.tags if t == tag and all(a.get(k) == v for k, v in want.items())]
-
-    def meta(self, key):
-        for t, a in self.tags:
-            if t == "meta" and (a.get("name") == key or a.get("property") == key):
-                return a.get("content")
-        return None
-
-    @property
-    def visible_text(self):
-        return re.sub(r"\s+", " ", " ".join(self.text))
 
 
 @pytest.fixture(scope="module")
 def page():
-    p = Page()
-    p.feed(PAGE.read_text(encoding="utf-8"))
-    return p
+    return load_page("index.html")
 
 
 @pytest.fixture(scope="module")
 def raw():
     return PAGE.read_text(encoding="utf-8")
-
-
-def css_rule(css, selector_pattern):
-    """Return the body of the first CSS rule whose selector matches selector_pattern."""
-    m = re.search(selector_pattern + r"[^{]*\{([^}]*)\}", css)
-    return m.group(1) if m else None
 
 
 def test_title_and_meta(page):
@@ -125,12 +63,16 @@ def test_name_is_real_text_and_frame_is_decorative(page, raw):
 
 
 def test_button_is_link_with_focus_style(page):
-    assert (FORM_URL, "Contact us") in page.link_texts
+    assert ("contact.html", "Contact us") in page.link_texts
     assert re.search(r"\.contact:focus-visible\s*\{", page.css)
 
 
-def test_form_url_appears_once(raw):
-    assert raw.count("forms.gle/REPLACE-ME") == 1
+def test_home_page_has_no_form_link(raw):
+    assert "docs.google.com/forms" not in raw and "forms.gle" not in raw
+
+
+def test_uses_shared_stylesheet(page):
+    assert page.find("link", rel="stylesheet", href="styles.css")
 
 
 def test_no_third_party_resources(page):
@@ -138,7 +80,7 @@ def test_no_third_party_resources(page):
     refs += re.findall(r"url\(\s*['\"]?([^'\")]+)", page.css)
     external = [
         r for r in refs
-        if r != FORM_URL and not r.startswith(SITE_URL) and (r.startswith("//") or "://" in r)
+        if not r.startswith(SITE_URL) and (r.startswith("//") or "://" in r)
     ]
     assert not external, external
 
@@ -175,4 +117,6 @@ def test_body_does_not_clip_tall_content(page):
     assert rule is not None
     assert re.search(r"min-height:\s*100(vh|dvh|svh)", rule)
     assert not re.search(r"(?<!-)\bheight:\s*100(vh|dvh|svh)", rule)
-    assert not re.search(r"overflow:\s*hidden", page.css)
+    for selector in (r"(?<![\w.-])html", r"(?<![\w.-])body", r"(?<![\w-])main"):
+        layout = css_rule(page.css, selector) or ""
+        assert not re.search(r"overflow:\s*hidden", layout), selector
