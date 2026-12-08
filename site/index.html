@@ -25,6 +25,32 @@
   <link rel="preload" href="fonts/albert-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/hubballi-400.woff2" as="font" type="font/woff2" crossorigin>
 
+  <!-- Business details for search engines (schema.org). Add Instagram etc. to "sameAs" when they exist. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.phyladetroit.com/#organization",
+        "name": "Phyla",
+        "alternateName": "Phyla City Gardens",
+        "url": "https://www.phyladetroit.com/",
+        "logo": "https://www.phyladetroit.com/images/apple-touch-icon.png",
+        "description": "A seasonal design-build studio rooted in Detroit",
+        "areaServed": { "@type": "City", "name": "Detroit" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.phyladetroit.com/#website",
+        "name": "Phyla",
+        "url": "https://www.phyladetroit.com/",
+        "publisher": { "@id": "https://www.phyladetroit.com/#organization" }
+      }
+    ]
+  }
+  </script>
+
   <style>
     /* Albert Sans and Hubballi: SIL Open Font License, see fonts/OFL-*.txt.
        Prairie Sans: the PHYLA lettering, by the brand designer. */
