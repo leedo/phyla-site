@@ -1,0 +1,64 @@
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from fontTools.ttLib import TTFont
+from PIL import Image
+
+SITE = Path(__file__).parent.parent / "site"
+FONTS = ["albert-sans-400.woff2", "albert-sans-500.woff2", "hubballi-400.woff2"]
+SVG_NS = "{http://www.w3.org/2000/svg}"
+
+
+def font_path(name):
+    return SITE / "fonts" / name
+
+
+def test_fonts_are_woff2_and_small():
+    total = 0
+    for name in FONTS:
+        data = font_path(name).read_bytes()
+        assert data[:4] == b"wOF2", f"{name} is not WOFF2"
+        assert len(data) < 30 * 1024, f"{name} is {len(data)} bytes"
+        total += len(data)
+    assert total < 60 * 1024
+
+
+def test_fonts_keep_latin_and_drop_the_rest():
+    for name in FONTS:
+        cmap = TTFont(font_path(name)).getBestCmap()
+        for ch in "Aé–’·":
+            assert ord(ch) in cmap, f"{name} is missing {ch!r}"
+        cyrillic = [cp for cp in cmap if 0x0400 <= cp <= 0x04FF]
+        assert not cyrillic, f"{name} still has Cyrillic"
+
+
+def test_albert_sans_weights():
+    assert TTFont(font_path("albert-sans-400.woff2"))["OS/2"].usWeightClass == 400
+    assert TTFont(font_path("albert-sans-500.woff2"))["OS/2"].usWeightClass == 500
+
+
+def test_icon_svg_is_peach():
+    root = ET.parse(SITE / "images" / "phyla-icon.svg").getroot()
+    assert root.tag == f"{SVG_NS}svg"
+    assert root.get("fill") == "#ead2bb"
+    assert root.get("viewBox") == "0 0 118.6 194.5"
+
+
+def test_favicon_svg():
+    text = (SITE / "images" / "favicon.svg").read_text()
+    assert "#8c623d" in text
+    assert "#ead2bb" in text
+    ET.fromstring(text)  # well-formed
+
+
+def test_apple_touch_icon_is_180_png():
+    img = Image.open(SITE / "images" / "apple-touch-icon.png")
+    assert img.format == "PNG"
+    assert img.size == (180, 180)
+
+
+def test_og_image_is_1200x630_png():
+    img = Image.open(SITE / "images" / "og-image.png")
+    assert img.format == "PNG"
+    assert img.size == (1200, 630)
+    assert img.convert("RGB").getpixel((5, 5)) == (0x8C, 0x62, 0x3D)

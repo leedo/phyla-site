@@ -1,0 +1,106 @@
+"""Build the landing page's web assets from the Phyla brand kit.
+
+Reads brand-kit/ and writes site/fonts/ and site/images/. Run from anywhere:
+
+    .venv/bin/python tools/build_assets.py
+"""
+
+import io
+import re
+import zipfile
+from pathlib import Path
+
+from fontTools import subset
+from fontTools.ttLib import TTFont
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+KIT = ROOT / "brand-kit"
+FONTS_OUT = ROOT / "site" / "fonts"
+IMAGES_OUT = ROOT / "site" / "images"
+
+BROWN = "#8c623d"
+PEACH = "#ead2bb"
+
+# Basic Latin, Latin-1 Supplement, and common typographic punctuation.
+UNICODES = (
+    list(range(0x20, 0x7F))
+    + list(range(0xA0, 0x100))
+    + [0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026, 0x00B7]
+)
+
+FONTS = {
+    "albert-sans-400.woff2": ("Albert_Sans.zip", "static/AlbertSans-Regular.ttf"),
+    "albert-sans-500.woff2": ("Albert_Sans.zip", "static/AlbertSans-Medium.ttf"),
+    "hubballi-400.woff2": ("Hubballi.zip", "Hubballi-Regular.ttf"),
+}
+
+
+def build_font(out_name: str, zip_name: str, member: str) -> None:
+    with zipfile.ZipFile(KIT / zip_name) as zf:
+        font = TTFont(io.BytesIO(zf.read(member)))
+    options = subset.Options()
+    options.flavor = "woff2"
+    options.layout_features = ["*"]
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=UNICODES)
+    subsetter.subset(font)
+    font.flavor = "woff2"
+    font.save(FONTS_OUT / out_name)
+
+
+def svg_parts(path: Path) -> tuple[str, str]:
+    """Return (viewBox, inner markup) of an Illustrator SVG, without comments."""
+    text = re.sub(r"<!--.*?-->", "", path.read_text(), flags=re.S)
+    view_box = re.search(r'<svg[^>]*\bviewBox="([^"]+)"', text).group(1)
+    inner = re.search(r"<svg[^>]*>(.*)</svg>", text, flags=re.S).group(1).strip()
+    return view_box, inner
+
+
+def build_icon_svg() -> None:
+    view_box, inner = svg_parts(KIT / "PHYLA_FILL_ICON.svg")
+    (IMAGES_OUT / "phyla-icon.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}" fill="{PEACH}">\n'
+        f"{inner}\n</svg>\n"
+    )
+
+
+def build_favicon_svg() -> None:
+    view_box, inner = svg_parts(KIT / "FILL_ICON.svg")
+    (IMAGES_OUT / "favicon.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}">\n'
+        f'<rect x="-50%" y="-50%" width="200%" height="200%" fill="{BROWN}"/>\n'
+        f'<g fill="{PEACH}">\n{inner}\n</g>\n</svg>\n'
+    )
+
+
+def recolored_icon(height: int) -> Image.Image:
+    """The PHYLA fill icon in peach, scaled to the given height, on a transparent background."""
+    src = Image.open(KIT / "PHYLA_FILL_ICON.png").convert("RGBA")
+    width = round(src.width * height / src.height)
+    alpha = src.getchannel("A").resize((width, height), Image.LANCZOS)
+    icon = Image.new("RGBA", (width, height), PEACH)
+    icon.putalpha(alpha)
+    return icon
+
+
+def build_png(name: str, size: tuple[int, int], icon_height: int) -> None:
+    canvas = Image.new("RGBA", size, BROWN)
+    icon = recolored_icon(icon_height)
+    canvas.alpha_composite(icon, ((size[0] - icon.width) // 2, (size[1] - icon.height) // 2))
+    canvas.convert("RGB").save(IMAGES_OUT / name, optimize=True)
+
+
+def main() -> None:
+    FONTS_OUT.mkdir(parents=True, exist_ok=True)
+    IMAGES_OUT.mkdir(parents=True, exist_ok=True)
+    for out_name, (zip_name, member) in FONTS.items():
+        build_font(out_name, zip_name, member)
+    build_icon_svg()
+    build_favicon_svg()
+    build_png("apple-touch-icon.png", (180, 180), 150)
+    build_png("og-image.png", (1200, 630), 460)
+
+
+if __name__ == "__main__":
+    main()
