@@ -6,6 +6,7 @@ import pytest
 
 PAGE = Path(__file__).parent.parent / "site" / "index.html"
 FORM_URL = "https://forms.gle/REPLACE-ME"
+SITE_URL = "https://www.phyladetroit.com/"
 
 
 class Page(HTMLParser):
@@ -86,7 +87,9 @@ def test_title_and_meta(page):
     assert page.meta("og:title")
     assert page.meta("og:description")
     assert page.meta("og:type") == "website"
-    assert page.meta("og:image") == "images/og-image.png"
+    assert page.meta("og:image") == SITE_URL + "images/og-image.png"
+    assert page.meta("og:url") == SITE_URL
+    assert page.find("link", rel="canonical", href=SITE_URL)
     assert page.meta("twitter:card") == "summary_large_image"
     assert page.find("html", lang="en")
     assert page.meta("viewport")
@@ -121,7 +124,10 @@ def test_form_url_appears_once(raw):
 def test_no_third_party_resources(page):
     refs = [a.get(k) for _, a in page.tags for k in ("src", "href") if a.get(k)]
     refs += re.findall(r"url\(\s*['\"]?([^'\")]+)", page.css)
-    external = [r for r in refs if r != FORM_URL and (r.startswith("//") or "://" in r)]
+    external = [
+        r for r in refs
+        if r != FORM_URL and not r.startswith(SITE_URL) and (r.startswith("//") or "://" in r)
+    ]
     assert not external, external
 
 
