@@ -12,7 +12,9 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
-from PIL import Image
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.svgPathPen import SVGPathPen
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "brand-kit"
@@ -69,6 +71,7 @@ def build_font(out_name: str, source: str, member: str | None) -> None:
     subsetter.populate(unicodes=CAPITALS if out_name.startswith("prairie") else UNICODES)
     subsetter.subset(font)
     font.flavor = "woff2"
+    font.recalcTimestamp = False  # keep the source font's date, so rebuilds produce identical files
     font.save(FONTS_OUT / out_name)
 
 
@@ -89,13 +92,46 @@ def build_leaf_frame_svg() -> None:
     )
 
 
+# Favicon: the P from the PHYLA lettering (Prairie Sans), peach on a brown square.
+# A single bold letter stays legible at 16px, where the leaf frame turns to mush.
+FAVICON_LETTER = "P"
+FAVICON_INK = 0.62  # letter height as a fraction of the square
+
+
 def build_favicon_svg() -> None:
-    view_box, inner = svg_parts(KIT / "FILL_ICON.svg")
+    font = TTFont(KIT / "Prairie-Sans.otf")
+    glyphs = font.getGlyphSet()
+    glyph = glyphs[font.getBestCmap()[ord(FAVICON_LETTER)]]
+    bounds = BoundsPen(glyphs)
+    glyph.draw(bounds)
+    x0, y0, x1, y1 = bounds.bounds
+    pen = SVGPathPen(glyphs)
+    glyph.draw(pen)
+    scale = 100 * FAVICON_INK / (y1 - y0)
+    # Font units are y-up; flip, scale, and center the letter's ink in the 100x100 square.
+    tx = 50 - (x0 + x1) / 2 * scale
+    ty = 50 + (y0 + y1) / 2 * scale
     (IMAGES_OUT / "favicon.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}">\n'
-        f'<rect x="-50%" y="-50%" width="200%" height="200%" fill="{BROWN}"/>\n'
-        f'<g fill="{PEACH}">\n{inner}\n</g>\n</svg>\n'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n'
+        f'<rect width="100" height="100" fill="{BROWN}"/>\n'
+        f'<path fill="{PEACH}" transform="matrix({scale:.5f} 0 0 {-scale:.5f} {tx:.3f} {ty:.3f})" '
+        f'd="{pen.getCommands()}"/>\n</svg>\n'
     )
+
+
+def build_favicon_png(size: int = 32) -> None:
+    """PNG copy of the favicon, for browsers (Safari) that don't use SVG favicons."""
+    big = size * 8  # draw large, then shrink, for clean anti-aliasing
+    font = ImageFont.truetype(str(KIT / "Prairie-Sans.otf"), 100)
+    left, top, right, bottom = font.getbbox(FAVICON_LETTER)
+    font = ImageFont.truetype(str(KIT / "Prairie-Sans.otf"), round(100 * big * FAVICON_INK / (bottom - top)))
+    left, top, right, bottom = font.getbbox(FAVICON_LETTER)
+    canvas = Image.new("RGB", (big, big), BROWN)
+    ImageDraw.Draw(canvas).text(
+        ((big - (right - left)) / 2 - left, (big - (bottom - top)) / 2 - top),
+        FAVICON_LETTER, font=font, fill=PEACH,
+    )
+    canvas.resize((size, size), Image.LANCZOS).save(IMAGES_OUT / f"favicon-{size}.png", optimize=True)
 
 
 def recolored_icon(height: int) -> Image.Image:
@@ -125,6 +161,7 @@ def main() -> None:
     (IMAGES_OUT / "phyla-icon.svg").unlink(missing_ok=True)  # replaced by leaf-frame.svg
     build_leaf_frame_svg()
     build_favicon_svg()
+    build_favicon_png()
     build_png("apple-touch-icon.png", (180, 180), 150)
     build_png("og-image.png", (1200, 630), 460)
 

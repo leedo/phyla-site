@@ -55,11 +55,21 @@ def test_lettered_icon_svg_is_gone():
     assert not (SITE / "images" / "phyla-icon.svg").exists()
 
 
-def test_favicon_svg():
-    text = (SITE / "images" / "favicon.svg").read_text()
-    assert "#8c623d" in text
-    assert "#ead2bb" in text
-    ET.fromstring(text)  # well-formed
+def test_favicon_svg_is_a_peach_p_on_brown_square():
+    root = ET.parse(SITE / "images" / "favicon.svg").getroot()
+    assert root.get("viewBox") == "0 0 100 100"
+    rect = root.find(f"{SVG_NS}rect")
+    assert rect.get("fill") == "#8c623d" and rect.get("width") == "100" and rect.get("height") == "100"
+    paths = root.findall(f".//{SVG_NS}path")
+    assert len(paths) == 1 and paths[0].get("fill") == "#ead2bb"
+
+
+def test_favicon_png_is_32_px_p():
+    img = Image.open(SITE / "images" / "favicon-32.png").convert("RGB")
+    assert img.size == (32, 32)
+    assert img.getpixel((1, 1)) == (0x8C, 0x62, 0x3D)  # brown corner
+    peachish = sum(n for n, p in img.getcolors(32 * 32) if p[0] > 0xD0 and p[1] > 0xB8)
+    assert 40 < peachish < 400  # a letter, not a blank square or a filled one
 
 
 def test_apple_touch_icon_is_180_png():
