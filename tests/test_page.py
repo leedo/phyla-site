@@ -112,7 +112,10 @@ def test_name_is_real_text_and_frame_is_decorative(page, raw):
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S).group(1)
     h1_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h1)).strip()
     assert h1_text == "PHYLA CITY GARDENS"
-    assert page.find("img", src="images/leaf-frame.svg", alt="")
+    assert not page.find("img"), "the leaf frame should be a CSS background, not an <img>"
+    frame = css_rule(page.css, r"\.lockup \.frame")
+    assert frame and re.search(r'background:[^;]*url\("images/leaf-frame\.svg"\)', frame)
+    assert re.search(r"aspect-ratio:\s*118\.6\s*/\s*173\.3", frame)
     assert re.search(r'font-family:\s*"Prairie Sans",\s*sans-serif', page.css)
 
 

@@ -81,7 +81,7 @@
       font: inherit;
     }
     .lockup .name {
-      position: relative;   /* keeps the letters above the frame image, so they stay selectable */
+      position: relative;   /* keeps the letters above the frame, so they stay selectable */
       z-index: 1;
       margin-top: 10.51cqw;
       font-family: "Prairie Sans", sans-serif;
@@ -91,10 +91,12 @@
       color: #ead2bb;
       transform: translateX(-0.51cqw);
     }
-    .lockup img {
+    /* A CSS background, so the decorative frame can't be dragged, saved, or clicked. */
+    .lockup .frame {
       display: block;
       width: 100%;
-      height: auto;
+      aspect-ratio: 118.6 / 173.3;
+      background: url("images/leaf-frame.svg") center / contain no-repeat;
       margin: -9.93cqw 0 1.91cqw;
       transform: translateX(0.91cqw);
     }
@@ -140,7 +142,7 @@
   <main>
     <h1 class="lockup">
       <span class="name">PHYLA</span>
-      <img src="images/leaf-frame.svg" alt="" width="280" height="409">
+      <span class="frame"></span>
       <span class="sub">CITY GARDENS</span>
     </h1>
     <p class="tagline">A seasonal design-build studio rooted in Detroit</p>
