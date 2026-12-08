@@ -20,11 +20,19 @@
   <link rel="canonical" href="https://www.phyladetroit.com/">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/prairie-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/albert-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/hubballi-400.woff2" as="font" type="font/woff2" crossorigin>
 
   <style>
-    /* Albert Sans and Hubballi: SIL Open Font License, see fonts/OFL-*.txt */
+    /* Albert Sans and Hubballi: SIL Open Font License, see fonts/OFL-*.txt.
+       Prairie Sans: the PHYLA lettering, by the brand designer. */
+    @font-face {
+      font-family: "Prairie Sans";
+      src: url("fonts/prairie-sans-400.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
     @font-face {
       font-family: "Albert Sans";
       src: url("fonts/albert-sans-400.woff2") format("woff2");
@@ -60,20 +68,37 @@
       text-align: center;
     }
 
+    /* The lockup reproduces the brand's lettered icon (PHYLA_FILL_ICON) with the name
+       as real text. Sizes are in cqw (percent of the lockup's width) and come from the
+       icon's own measurements: 1 icon unit = 100/118.6 cqw. */
     .lockup {
+      container-type: inline-size;
+      width: min(280px, 100%);
       margin: 0 0 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0;
       font: inherit;
+    }
+    .lockup .name {
+      position: relative;   /* keeps the letters above the frame image, so they stay selectable */
+      z-index: 1;
+      margin-top: 10.51cqw;
+      font-family: "Prairie Sans", sans-serif;
+      font-weight: 400;
+      font-size: 15.18cqw;
+      line-height: 1;
+      color: #ead2bb;
+      transform: translateX(-0.51cqw);
     }
     .lockup img {
       display: block;
-      width: min(280px, 100%);
+      width: 100%;
       height: auto;
+      margin: -9.93cqw 0 1.91cqw;
+      transform: translateX(0.91cqw);
     }
-    .lockup span {
+    .lockup .sub {
       font-family: "Albert Sans", sans-serif;
       font-weight: 400;
       font-size: 22px;
@@ -114,8 +139,9 @@
 <body>
   <main>
     <h1 class="lockup">
-      <img src="images/phyla-icon.svg" alt="Phyla" width="280" height="459">
-      <span>CITY GARDENS</span>
+      <span class="name">PHYLA</span>
+      <img src="images/leaf-frame.svg" alt="" width="280" height="409">
+      <span class="sub">CITY GARDENS</span>
     </h1>
     <p class="tagline">A seasonal design-build studio rooted in Detroit</p>
     <!-- Paste the real Google Form link into href below. -->

@@ -108,8 +108,12 @@ def test_copy_is_exact(page):
     assert "coming soon" not in text.lower()
 
 
-def test_icon_has_alt_text(page):
-    assert page.find("img", src="images/phyla-icon.svg", alt="Phyla")
+def test_name_is_real_text_and_frame_is_decorative(page, raw):
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S).group(1)
+    h1_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h1)).strip()
+    assert h1_text == "PHYLA CITY GARDENS"
+    assert page.find("img", src="images/leaf-frame.svg", alt="")
+    assert re.search(r'font-family:\s*"Prairie Sans",\s*sans-serif', page.css)
 
 
 def test_button_is_link_with_focus_style(page):
@@ -133,7 +137,7 @@ def test_no_third_party_resources(page):
 
 def test_font_faces_swap_and_have_fallbacks(page):
     faces = re.findall(r"@font-face\s*\{([^}]*)\}", page.css)
-    assert len(faces) == 3
+    assert len(faces) == 4
     for face in faces:
         assert re.search(r"font-display:\s*swap", face)
         assert re.search(r"url\([^)]*\.woff2[^)]*\)\s*format\(['\"]woff2['\"]\)", face)
@@ -151,7 +155,7 @@ def test_brand_colors(page):
 
 
 def test_icon_width_is_responsive(page):
-    rule = css_rule(page.css, r"\.lockup img")
+    rule = css_rule(page.css, r"\.lockup(?=\s*\{)")
     assert rule is not None
     assert re.search(r"width:\s*min\(\s*280px", rule) or (
         re.search(r"width:\s*280px", rule) and re.search(r"max-width:\s*100%", rule)

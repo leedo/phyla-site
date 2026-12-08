@@ -29,11 +29,18 @@ UNICODES = (
     + [0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2026, 0x00B7]
 )
 
+# (zip file, member) for fonts shipped in zips; (file, None) for loose font files.
 FONTS = {
     "albert-sans-400.woff2": ("Albert_Sans.zip", "static/AlbertSans-Regular.ttf"),
     "albert-sans-500.woff2": ("Albert_Sans.zip", "static/AlbertSans-Medium.ttf"),
     "hubballi-400.woff2": ("Hubballi.zip", "Hubballi-Regular.ttf"),
+    # The PHYLA lettering, made by the brand designer; no license file ships with it.
+    "prairie-sans-400.woff2": ("Prairie-Sans.otf", None),
 }
+
+# Prairie Sans is only used for the name, and its hand-drawn outlines are large,
+# so it keeps capitals and space only (23 KB instead of 77 KB).
+CAPITALS = [0x20] + list(range(0x41, 0x5B))
 
 
 # The SIL Open Font License requires the license to travel with the fonts.
@@ -48,14 +55,18 @@ def copy_license(out_name: str, zip_name: str) -> None:
         (FONTS_OUT / out_name).write_bytes(zf.read("OFL.txt"))
 
 
-def build_font(out_name: str, zip_name: str, member: str) -> None:
-    with zipfile.ZipFile(KIT / zip_name) as zf:
-        font = TTFont(io.BytesIO(zf.read(member)))
+def build_font(out_name: str, source: str, member: str | None) -> None:
+    if member is None:
+        font = TTFont(KIT / source)
+    else:
+        with zipfile.ZipFile(KIT / source) as zf:
+            font = TTFont(io.BytesIO(zf.read(member)))
     options = subset.Options()
     options.flavor = "woff2"
     options.layout_features = ["*"]
+    options.drop_tables += ["meta"]
     subsetter = subset.Subsetter(options)
-    subsetter.populate(unicodes=UNICODES)
+    subsetter.populate(unicodes=CAPITALS if out_name.startswith("prairie") else UNICODES)
     subsetter.subset(font)
     font.flavor = "woff2"
     font.save(FONTS_OUT / out_name)
@@ -69,9 +80,10 @@ def svg_parts(path: Path) -> tuple[str, str]:
     return view_box, inner
 
 
-def build_icon_svg() -> None:
-    view_box, inner = svg_parts(KIT / "PHYLA_FILL_ICON.svg")
-    (IMAGES_OUT / "phyla-icon.svg").write_text(
+def build_leaf_frame_svg() -> None:
+    """The leaf frame without lettering; the page sets PHYLA above it as real text."""
+    view_box, inner = svg_parts(KIT / "FILL_ICON.svg")
+    (IMAGES_OUT / "leaf-frame.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}" fill="{PEACH}">\n'
         f"{inner}\n</svg>\n"
     )
@@ -110,7 +122,8 @@ def main() -> None:
         build_font(out_name, zip_name, member)
     for out_name, zip_name in LICENSES.items():
         copy_license(out_name, zip_name)
-    build_icon_svg()
+    (IMAGES_OUT / "phyla-icon.svg").unlink(missing_ok=True)  # replaced by leaf-frame.svg
+    build_leaf_frame_svg()
     build_favicon_svg()
     build_png("apple-touch-icon.png", (180, 180), 150)
     build_png("og-image.png", (1200, 630), 460)

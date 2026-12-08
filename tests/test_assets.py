@@ -5,7 +5,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image
 
 SITE = Path(__file__).parent.parent / "site"
-FONTS = ["albert-sans-400.woff2", "albert-sans-500.woff2", "hubballi-400.woff2"]
+FONTS = ["albert-sans-400.woff2", "albert-sans-500.woff2", "hubballi-400.woff2", "prairie-sans-400.woff2"]
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 
@@ -20,11 +20,11 @@ def test_fonts_are_woff2_and_small():
         assert data[:4] == b"wOF2", f"{name} is not WOFF2"
         assert len(data) < 30 * 1024, f"{name} is {len(data)} bytes"
         total += len(data)
-    assert total < 60 * 1024
+    assert total < 80 * 1024
 
 
 def test_fonts_keep_latin_and_drop_the_rest():
-    for name in FONTS:
+    for name in FONTS[:3]:
         cmap = TTFont(font_path(name)).getBestCmap()
         for ch in "Aé–’·":
             assert ord(ch) in cmap, f"{name} is missing {ch!r}"
@@ -32,16 +32,27 @@ def test_fonts_keep_latin_and_drop_the_rest():
         assert not cyrillic, f"{name} still has Cyrillic"
 
 
+def test_prairie_keeps_only_capitals():
+    cmap = TTFont(font_path("prairie-sans-400.woff2")).getBestCmap()
+    for ch in "ABCDEFGHIJKLMNOPQRSTUVWXYZ ":
+        assert ord(ch) in cmap, ch
+    assert ord("a") not in cmap
+
+
 def test_albert_sans_weights():
     assert TTFont(font_path("albert-sans-400.woff2"))["OS/2"].usWeightClass == 400
     assert TTFont(font_path("albert-sans-500.woff2"))["OS/2"].usWeightClass == 500
 
 
-def test_icon_svg_is_peach():
-    root = ET.parse(SITE / "images" / "phyla-icon.svg").getroot()
+def test_leaf_frame_svg_is_peach():
+    root = ET.parse(SITE / "images" / "leaf-frame.svg").getroot()
     assert root.tag == f"{SVG_NS}svg"
     assert root.get("fill") == "#ead2bb"
-    assert root.get("viewBox") == "0 0 118.6 194.5"
+    assert root.get("viewBox") == "0 0 118.6 173.3"
+
+
+def test_lettered_icon_svg_is_gone():
+    assert not (SITE / "images" / "phyla-icon.svg").exists()
 
 
 def test_favicon_svg():
