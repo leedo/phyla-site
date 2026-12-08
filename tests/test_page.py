@@ -102,7 +102,7 @@ def test_icons_linked(page):
 
 def test_copy_is_exact(page):
     text = page.visible_text
-    assert "CITY GARDENS" in text
+    assert "City Gardens" in text
     assert "A seasonal design-build studio rooted in Detroit" in text
     assert "Contact us" in text
     assert "coming soon" not in text.lower()
@@ -111,7 +111,9 @@ def test_copy_is_exact(page):
 def test_name_is_real_text_and_frame_is_decorative(page, raw):
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S).group(1)
     h1_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h1)).strip()
-    assert h1_text == "PHYLA CITY GARDENS"
+    assert h1_text == "Phyla City Gardens"  # copies and reads as mixed case
+    for selector in (r"\.lockup \.name", r"\.lockup \.sub"):
+        assert re.search(r"text-transform:\s*uppercase", css_rule(page.css, selector)), selector
     assert not page.find("img"), "the leaf frame should be a CSS background, not an <img>"
     frame = css_rule(page.css, r"\.lockup \.frame")
     assert frame and re.search(r'background:[^;]*url\("images/leaf-frame\.svg"\)', frame)
