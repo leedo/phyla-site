@@ -98,7 +98,11 @@
       width: 100%;
       aspect-ratio: 118.6 / 173.3;
       background: url("images/leaf-frame.svg") center / contain no-repeat;
-      margin: -9.93cqw 0 1.91cqw;
+      pointer-events: none;  /* it overlaps PHYLA and City Gardens; let selection reach them */
+      /* The bottom margin pulls City Gardens up over the blank space below the frame in the SVG
+         (17.8 units = 15.01cqw), leaving the same visible gap as between PHYLA and the frame
+         (7.43 units = 6.26cqw). 5.3px is the space above the capitals in a 22px Albert Sans line. */
+      margin: -9.93cqw 0 calc(-8.75cqw - 5.3px);
       transform: translateX(0.91cqw);
     }
     .lockup .sub {

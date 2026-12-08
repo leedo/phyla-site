@@ -118,6 +118,8 @@ def test_name_is_real_text_and_frame_is_decorative(page, raw):
     frame = css_rule(page.css, r"\.lockup \.frame")
     assert frame and re.search(r'background:[^;]*url\("images/leaf-frame\.svg"\)', frame)
     assert re.search(r"aspect-ratio:\s*118\.6\s*/\s*173\.3", frame)
+    # The frame overlaps the text above and below it; it must never block selecting that text.
+    assert re.search(r"pointer-events:\s*none", frame)
     assert re.search(r'font-family:\s*"Prairie Sans",\s*sans-serif', page.css)
 
 
