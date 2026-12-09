@@ -3,6 +3,8 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from pagecheck import load_page
+
 SITE = Path(__file__).parent.parent / "site"
 URL = "https://www.phyladetroit.com/"
 SM_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -48,3 +50,8 @@ def test_structured_data_logo_is_a_published_image():
     org = next(i for i in structured_data()["@graph"] if i["@type"] == "Organization")
     assert org["logo"].startswith(URL)
     assert (SITE / org["logo"][len(URL):]).is_file()
+
+
+def test_bing_site_verification():
+    page = load_page("index.html")
+    assert page.meta("msvalidate.01") == "494FC36D1180EB4210780936450DCA8D"
