@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Colors: background `#8c623d`; icon, CITY GARDENS, and button background `#ead2bb`; body line `#f2f1e9`; button text `#8c623d`.
+- Colors: background `#c8805e`; icon, CITY GARDENS, and button background `#ead2bb`; body line `#f2f1e9`; button text `#c8805e`.
 - Copy, exactly: `CITY GARDENS`; `A seasonal design-build studio rooted in Detroit`; `Contact us`.
 - No "coming soon" text, and no separate PHYLA wordmark.
 - Fonts: Albert Sans Regular (400) and Medium (500), plus Hubballi Regular, as WOFF2 trimmed to Latin characters. The page loads no third-party resources: no Google Fonts and no CDNs. The form link is the only external URL.
@@ -57,9 +57,9 @@ def test_fonts_are_woff2_and_small():        # each starts with b"wOF2"; each < 
 def test_fonts_keep_latin_and_drop_the_rest(): # cmap has "A", "é", "–", "’", "·"; has no U+0400–U+04FF Cyrillic
 def test_albert_sans_weights():              # OS/2.usWeightClass == 400 and 500 respectively
 def test_icon_svg_is_peach():                # phyla-icon.svg root <svg> has fill="#ead2bb"; viewBox "0 0 118.6 194.5"
-def test_favicon_svg():                      # favicon.svg exists; contains "#8c623d" (background) and "#ead2bb"
+def test_favicon_svg():                      # favicon.svg exists; contains "#c8805e" (background) and "#ead2bb"
 def test_apple_touch_icon_is_180_png():      # PNG, size (180, 180)
-def test_og_image_is_1200x630_png():         # PNG, size (1200, 630); pixel (5, 5) == (0x8c, 0x62, 0x3d)
+def test_og_image_is_1200x630_png():         # PNG, size (1200, 630); pixel (5, 5) == (0xc8, 0x80, 0x5e)
 ```
 
 - [ ] **Step 3: Run the tests to confirm they fail**
@@ -73,8 +73,8 @@ Provide a `main() -> None` that reads from `brand-kit/` and writes to `site/`:
 
 - **Fonts:** extract `static/AlbertSans-Regular.ttf` and `static/AlbertSans-Medium.ttf` from `Albert_Sans.zip`, and `Hubballi-Regular.ttf` from `Hubballi.zip`. Subset each with `fontTools.subset` (`flavor="woff2"`, `layout_features=["*"]`) to U+0020–007E, U+00A0–00FF, and U+2013, 2014, 2018, 2019, 201C, 201D, 2022, 2026, 00B7.
 - **`phyla-icon.svg`:** a copy of `PHYLA_FILL_ICON.svg` (its paths have no fill attribute) with `fill="#ead2bb"` added to the root `<svg>` and the Illustrator comment removed.
-- **`favicon.svg`:** use `FILL_ICON.svg`'s viewBox, `0 0 118.6 173.3`. Draw a `#8c623d` rectangle covering it, then that file's paths (the icon without lettering) in `#ead2bb`.
-- **PNGs:** recolor `PHYLA_FILL_ICON.png` with Pillow: use its alpha channel as a mask, fill with `#ead2bb`, and place it centered on `#8c623d`.
+- **`favicon.svg`:** use `FILL_ICON.svg`'s viewBox, `0 0 118.6 173.3`. Draw a `#c8805e` rectangle covering it, then that file's paths (the icon without lettering) in `#ead2bb`.
+- **PNGs:** recolor `PHYLA_FILL_ICON.png` with Pillow: use its alpha channel as a mask, fill with `#ead2bb`, and place it centered on `#c8805e`.
   - `apple-touch-icon.png`: 180×180, icon 150px tall.
   - `og-image.png`: 1200×630, icon 460px tall.
 
@@ -117,7 +117,7 @@ def test_form_url_appears_once():   # "forms.gle/REPLACE-ME" occurs exactly once
 def test_no_third_party_resources():# every src/href except the form link is relative (no "http", no "//")
 def test_font_faces_swap_and_have_fallbacks():  # 3 @font-face rules, each with font-display: swap and a
                                      # woff2 src; every font-family declaration ends in a generic family (sans-serif)
-def test_brand_colors():            # CSS contains #8c623d, #ead2bb, #f2f1e9
+def test_brand_colors():            # CSS contains #c8805e, #ead2bb, #f2f1e9
 def test_icon_width_is_responsive():# icon width rule uses min(280px, …) or max-width: 100% with width 280px
 def test_body_does_not_clip_tall_content():  # layout uses min-height (not height) for the full-screen container
 ```
