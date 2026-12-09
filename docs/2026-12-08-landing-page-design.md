@@ -23,7 +23,7 @@ One static HTML file with its fonts and images in a folder beside it. A site bui
 ## Page content (top to bottom, centered, fills the screen)
 
 1. **Logo lockup.** `PHYLA_FILL_ICON.svg` (the framed leaf with PHYLA lettered above it) in peach. **CITY GARDENS** sits directly beneath it with no gap, so the two read as one unit.
-2. **Body line.** "Detroit."
+2. **Body line.** "Detroit, Michigan."
 3. **Button.** "Contact us", linking to the Google Form.
 
 No "coming soon" text. No separate PHYLA wordmark, because the icon already carries the name.
