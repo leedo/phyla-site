@@ -25,7 +25,7 @@
   font-display: swap;
 }
 
-html { background: #c8805e; }
+html { background: #ad684e; }
 body { margin: 0; }
 
 main {
@@ -108,7 +108,7 @@ main {
   padding: 14px 28px;
   border-radius: 2px;
   background: #ead2bb;
-  color: #c8805e;
+  color: #ad684e;
   transition: background-color 0.15s ease;
 }
 .contact:hover { background: #f2f1e9; }

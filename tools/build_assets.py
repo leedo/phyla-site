@@ -21,7 +21,7 @@ KIT = ROOT / "brand-kit"
 FONTS_OUT = ROOT / "site" / "fonts"
 IMAGES_OUT = ROOT / "site" / "images"
 
-BROWN = "#c8805e"
+BROWN = "#ad684e"
 PEACH = "#ead2bb"
 
 # Basic Latin, Latin-1 Supplement, and common typographic punctuation.

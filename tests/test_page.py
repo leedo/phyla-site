@@ -100,7 +100,7 @@ def test_font_faces_swap_and_have_fallbacks(page):
 
 def test_brand_colors(page):
     css = page.css.lower()
-    for color in ("#c8805e", "#ead2bb", "#f2f1e9"):
+    for color in ("#ad684e", "#ead2bb", "#f2f1e9"):
         assert color in css
 
 
