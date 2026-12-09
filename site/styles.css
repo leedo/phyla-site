@@ -155,11 +155,8 @@ main {
 .form-panel iframe {
   display: block;
   width: 100%;
-  height: 1900px;  /* Google doesn't resize embedded forms; tall enough for all questions */
+  height: 700px;  /* a starting height; Tally's script resizes the frame to fit the form */
   border: 0;
-}
-@media (max-width: 600px) {
-  .form-panel iframe { height: 2400px; }  /* questions wrap onto more lines on phones */
 }
 
 .form-fallback {

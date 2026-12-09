@@ -5,7 +5,10 @@ import pytest
 from pagecheck import SITE, css_rule, load_page
 
 URL = "https://www.phyladetroit.com/contact.html"
-FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdc7aCzFaWhBUbpMsvMD17HZrUg7C9yT8ylBCQ4FhaJVGAtJg/viewform"
+FORM_ID = (SITE.parent / "tools" / "tally-form-id.txt").read_text().strip()
+FORM = f"https://tally.so/r/{FORM_ID}"
+EMBED = f"https://tally.so/embed/{FORM_ID}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+SCRIPT = "https://tally.so/widgets/embed.js"
 
 
 @pytest.fixture(scope="module")
@@ -49,9 +52,16 @@ def test_no_intro_copy_but_a_hidden_heading(page, raw):
 def test_form_is_embedded_once(page, raw):
     frames = page.find("iframe")
     assert len(frames) == 1
-    assert frames[0]["src"] == FORM + "?embedded=true"
+    assert frames[0]["src"] == EMBED
     assert frames[0].get("title")
-    assert raw.count("1FAIpQLSdc7aCzFaWhBUbpMsvMD17HZrUg7C9yT8ylBCQ4FhaJVGAtJg") == 2  # embed + fallback
+    assert "docs.google.com" not in raw
+
+
+def test_resizing_script_loads_async(page):
+    scripts = [a for t, a in page.tags if t == "script" and a.get("src")]
+    assert len(scripts) == 1
+    assert scripts[0]["src"] == SCRIPT
+    assert "async" in scripts[0]
 
 
 def test_fallback_link_opens_form_in_new_tab(page):
@@ -66,7 +76,7 @@ def test_only_the_form_is_third_party(page):
         r for r in refs
         if (r.startswith("//") or "://" in r)
         and not r.startswith("https://www.phyladetroit.com/")
-        and not r.startswith(FORM)
+        and not r.startswith("https://tally.so/")
     ]
     assert not external, external
 
@@ -74,3 +84,9 @@ def test_only_the_form_is_third_party(page):
 def test_form_panel_is_cream(page):
     rule = css_rule(page.css, r"\.form-panel(?=\s*\{)")
     assert rule and "#f2f1e9" in rule.lower()
+
+
+def test_frame_has_a_starting_height(page):
+    rule = css_rule(page.css, r"\.form-panel iframe(?=\s*\{)")
+    assert rule and re.search(r"height:\s*\d+px", rule)
+    assert "1900px" not in page.css and "2400px" not in page.css
