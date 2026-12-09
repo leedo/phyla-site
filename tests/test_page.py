@@ -42,7 +42,8 @@ def test_icons_linked(page):
 def test_copy_is_exact(page):
     text = page.visible_text
     assert "City Gardens" in text
-    assert "A seasonal design-build studio rooted in Detroit" in text
+    assert "Detroit" in text
+    assert "design-build studio" not in text
     assert "Contact us" in text
     assert "coming soon" not in text.lower()
 

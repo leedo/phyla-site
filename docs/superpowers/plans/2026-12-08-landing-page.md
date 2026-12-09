@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Colors: background `#ad684e`; icon, CITY GARDENS, and button background `#ead2bb`; body line `#f2f1e9`; button text `#ad684e`.
-- Copy, exactly: `CITY GARDENS`; `A seasonal design-build studio rooted in Detroit`; `Contact us`.
+- Copy, exactly: `CITY GARDENS`; `Detroit`; `Contact us`.
 - No "coming soon" text, and no separate PHYLA wordmark.
 - Fonts: Albert Sans Regular (400) and Medium (500), plus Hubballi Regular, as WOFF2 trimmed to Latin characters. The page loads no third-party resources: no Google Fonts and no CDNs. The form link is the only external URL.
 - Form placeholder: `https://forms.gle/REPLACE-ME`, appearing exactly once in `index.html`.
