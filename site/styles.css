@@ -155,7 +155,7 @@ main {
 .form-panel iframe {
   display: block;
   width: 100%;
-  height: 700px;  /* a starting height; Tally's script resizes the frame to fit the form */
+  height: 1050px;  /* fits the whole form if Tally's script is blocked; the script resizes the frame to fit */
   border: 0;
 }
 

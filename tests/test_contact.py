@@ -88,5 +88,8 @@ def test_form_panel_is_cream(page):
 
 def test_frame_has_a_starting_height(page):
     rule = css_rule(page.css, r"\.form-panel iframe(?=\s*\{)")
-    assert rule and re.search(r"height:\s*\d+px", rule)
+    height = re.search(r"height:\s*(\d+)px", rule or "")
+    # Tall enough for the whole form (983px desktop, 1007px at 390px wide, measured)
+    # if Tally's resizing script is blocked; the script resizes the frame when it runs.
+    assert height and int(height.group(1)) >= 1010
     assert "1900px" not in page.css and "2400px" not in page.css
