@@ -48,7 +48,7 @@ main {
   --sub-size: 22px;  /* City Gardens size; the frame's bottom margin depends on it */
   container-type: inline-size;
   width: min(280px, 100%);
-  margin: 0 0 18px;
+  margin: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -90,8 +90,9 @@ main {
   color: #ead2bb;
 }
 
+/* 18px extra below (on top of main's 30px gap) keeps the line closer to City Gardens than to the button */
 .tagline {
-  margin: 0;
+  margin: 0 0 18px;
   font-family: "Hubballi", sans-serif;
   font-size: 19px;
   letter-spacing: 0.02em;

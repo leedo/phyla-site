@@ -138,7 +138,7 @@ Use one `<main>` with three children, in order:
 Use the visual spec table in the design doc for exact sizes, spacing and letter-spacing:
 
 - **Icon:** 280px wide, scaling down on narrow screens.
-- **CITY GARDENS:** no gap above it, 18px of space below the lockup.
+- **CITY GARDENS:** no gap above it. The body line has 18px of extra space below it, so it sits closer to the lockup than to the button.
 - **Layout:** 30px between the three items; a centered column with `min-height: 100vh`; 32px padding.
 - **Button hover:** the button background changes to `#f2f1e9`.
 - **Form link:** put a one-line HTML comment above the `<a>` marking where to paste the real Google Form link.
