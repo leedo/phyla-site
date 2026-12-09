@@ -72,6 +72,22 @@ def test_favicon_png_is_32_px_p():
     assert 40 < peachish < 400  # a letter, not a blank square or a filled one
 
 
+def test_favicon_png_192_for_google():
+    # Google's search results want a square icon whose size is a multiple of 48px.
+    img = Image.open(SITE / "images" / "favicon-192.png").convert("RGB")
+    assert img.size == (192, 192)
+    assert img.getpixel((2, 2)) == (0xAD, 0x68, 0x4E)  # brown corner
+    peachish = sum(n for n, p in img.getcolors(192 * 192) if p[0] > 0xD0 and p[1] > 0xB8)
+    assert 192 * 192 * 0.03 < peachish < 192 * 192 * 0.5  # a letter, not a blank square or a filled one
+
+
+def test_favicon_ico_at_site_root():
+    # Some crawlers and tools ask for /favicon.ico without reading the page.
+    img = Image.open(SITE / "favicon.ico")
+    assert img.format == "ICO"
+    assert {(16, 16), (32, 32), (48, 48)} <= set(img.info["sizes"])
+
+
 def test_apple_touch_icon_is_180_png():
     img = Image.open(SITE / "images" / "apple-touch-icon.png")
     assert img.format == "PNG"

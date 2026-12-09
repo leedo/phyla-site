@@ -35,6 +35,7 @@ def test_title_and_meta(page):
 
 def test_icons_linked(page):
     assert page.find("link", rel="icon", href="images/favicon.svg", type="image/svg+xml")
+    assert page.find("link", rel="icon", href="images/favicon-192.png", type="image/png", sizes="192x192")
     assert page.find("link", rel="icon", href="images/favicon-32.png", type="image/png", sizes="32x32")
     assert page.find("link", rel="apple-touch-icon", href="images/apple-touch-icon.png")
 

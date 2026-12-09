@@ -119,8 +119,8 @@ def build_favicon_svg() -> None:
     )
 
 
-def build_favicon_png(size: int = 32) -> None:
-    """PNG copy of the favicon, for browsers (Safari) that don't use SVG favicons."""
+def favicon_image(size: int) -> Image.Image:
+    """The favicon (the P, peach on brown) as a square image of the given size."""
     big = size * 8  # draw large, then shrink, for clean anti-aliasing
     font = ImageFont.truetype(str(KIT / "Prairie-Sans.otf"), 100)
     left, top, right, bottom = font.getbbox(FAVICON_LETTER)
@@ -131,7 +131,18 @@ def build_favicon_png(size: int = 32) -> None:
         ((big - (right - left)) / 2 - left, (big - (bottom - top)) / 2 - top),
         FAVICON_LETTER, font=font, fill=PEACH,
     )
-    canvas.resize((size, size), Image.LANCZOS).save(IMAGES_OUT / f"favicon-{size}.png", optimize=True)
+    return canvas.resize((size, size), Image.LANCZOS)
+
+
+def build_favicon_png(size: int) -> None:
+    """PNG copies of the favicon: 32px for browsers (Safari) that don't use SVG favicons,
+    192px for Google's search results, which want a multiple of 48px."""
+    favicon_image(size).save(IMAGES_OUT / f"favicon-{size}.png", optimize=True)
+
+
+def build_favicon_ico() -> None:
+    """/favicon.ico, for crawlers and tools that ask for it without reading the page."""
+    favicon_image(256).save(ROOT / "site" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 
 
 def recolored_icon(height: int) -> Image.Image:
@@ -161,7 +172,9 @@ def main() -> None:
     (IMAGES_OUT / "phyla-icon.svg").unlink(missing_ok=True)  # replaced by leaf-frame.svg
     build_leaf_frame_svg()
     build_favicon_svg()
-    build_favicon_png()
+    build_favicon_png(32)
+    build_favicon_png(192)
+    build_favicon_ico()
     build_png("apple-touch-icon.png", (180, 180), 150)
     build_png("og-image.png", (1200, 630), 460)
 

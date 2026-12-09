@@ -30,6 +30,7 @@ def test_head(page):
     assert page.meta("og:image") == "https://www.phyladetroit.com/images/og-image.png"
     assert page.find("html", lang="en") and page.meta("viewport")
     assert page.find("link", rel="icon", href="images/favicon.svg", type="image/svg+xml")
+    assert page.find("link", rel="icon", href="images/favicon-192.png", type="image/png", sizes="192x192")
     assert page.find("link", rel="stylesheet", href="styles.css")
 
 
