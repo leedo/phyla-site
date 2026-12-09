@@ -44,7 +44,7 @@ The API key lives in `~/.config/tally/api-key`, outside the repo. It must never 
 
 - The frame loads `https://tally.so/embed/<FORM_ID>?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`. The title is hidden because the page already has the Phyla lockup.
 - `https://tally.so/widgets/embed.js` loads with `async` and resizes the frame. It's the only outside script on the site.
-- The form stays on the cream `.form-panel`.
+- The form has no panel background: the page color shows through the transparent form. Its text color is set to cream (`#f2f1e9`) in Tally's design settings, since the page's CSS can't reach inside the frame.
 - The fixed 1900px/2400px heights go. The frame gets a modest starting height in CSS for when the script hasn't run; the script's inline height overrides it.
 - "Form not showing? Open it in a new tab" links to `https://tally.so/r/<FORM_ID>`.
 

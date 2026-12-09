@@ -81,9 +81,10 @@ def test_only_the_form_is_third_party(page):
     assert not external, external
 
 
-def test_form_panel_is_cream(page):
+def test_page_color_shows_through_the_form(page):
     rule = css_rule(page.css, r"\.form-panel(?=\s*\{)")
-    assert rule and "#f2f1e9" in rule.lower()
+    assert rule is not None and "background" not in rule
+    assert "transparentBackground=1" in EMBED
 
 
 def test_frame_has_a_starting_height(page):

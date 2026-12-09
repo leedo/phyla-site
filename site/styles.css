@@ -145,11 +145,11 @@ main {
   border: 0;
 }
 
-/* Google Forms can't be restyled, so the form sits on a cream panel. */
+/* No background: the Tally form is transparent, so the page color shows through.
+   The form's text color is set in Tally's design settings. */
 .form-panel {
   box-sizing: border-box;
   width: min(680px, 100%);
-  background: #f2f1e9;
   border-radius: 2px;
 }
 .form-panel iframe {
