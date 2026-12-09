@@ -37,7 +37,7 @@ def test_structured_data_describes_organization_and_website():
     assert org["name"] == "Phyla"
     assert org["alternateName"] == "Phyla City Gardens"
     assert org["url"] == URL
-    assert org["description"] == "A seasonal design-build studio rooted in Detroit"
+    assert org["description"] == "A design-build studio based in Detroit, Michigan"
     assert org["areaServed"] == {"@type": "City", "name": "Detroit"}
     site = by_type["WebSite"]
     assert site["name"] == "Phyla" and site["url"] == URL
