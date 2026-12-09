@@ -90,9 +90,10 @@ main {
   color: #ead2bb;
 }
 
-/* 18px extra below (on top of main's 30px gap) keeps the line closer to City Gardens than to the button */
+/* Pulls the line up to 18px below City Gardens and leaves 60px above the button
+   (main's 30px gap, minus 12px above and plus 30px below). */
 .tagline {
-  margin: 0 0 18px;
+  margin: -12px 0 30px;
   font-family: "Hubballi", sans-serif;
   font-size: 19px;
   letter-spacing: 0.02em;

@@ -35,7 +35,7 @@ No "coming soon" text. No separate PHYLA wordmark, because the icon already carr
 | Background | | | `#ad684e` soil brown | |
 | Icon | | 280px wide on desktop; shrinks to fit phones | `#ead2bb` peach | |
 | CITY GARDENS | Albert Sans Regular | 22px | `#ead2bb` | letter-spacing 0.14em |
-| Body line | Hubballi Regular | 19px | `#f2f1e9` cream | letter-spacing 0.02em; 18px extra space below |
+| Body line | Hubballi Regular | 19px | `#f2f1e9` cream | letter-spacing 0.02em; 18px above it, 60px below it |
 | Button | Albert Sans Medium, uppercase | 14px | `#ad684e` text on `#ead2bb` | letter-spacing 0.16em; padding 14px × 28px; radius 2px |
 
 Space between the lockup, body line, and button: 30px.
